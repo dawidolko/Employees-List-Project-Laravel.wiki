@@ -1,84 +1,42 @@
-# Employees List Project Laravel
+# Employee Directory
 
-[![Build](https://img.shields.io/github/actions/workflow/status/dawidolko/Employees-List-Project-Laravel/Build.yml?label=build&logo=github)](https://github.com/dawidolko/Employees-List-Project-Laravel/actions)
-[![License](https://img.shields.io/github/license/dawidolko/Employees-List-Project-Laravel)](https://github.com/dawidolko/Employees-List-Project-Laravel/blob/main/LICENSE)
-[![Stars](https://img.shields.io/github/stars/dawidolko/Employees-List-Project-Laravel?style=social)](https://github.com/dawidolko/Employees-List-Project-Laravel/stargazers)
+Employee Directory is a Laravel and Blade interface for the public [MySQL Employees Sample Database](https://github.com/datacharmer/test_db): six tables, about 300,000 employees and their salary, title and department history. It lists employees with pagination, filters the list by department, gender, salary range and current or former employment, and opens a single employee's record with titles, departments and salary history.
 
-## Overview
+PDF and CSV exports are built from the same filtered query as the list on screen.
 
-A comprehensive employee management system built with Laravel framework, featuring staff directory, department organization, and personnel data management. This application provides a complete HR solution for tracking employee information, managing organizational structure, and maintaining workforce records.
+**Video demo:** [YouTube walkthrough](https://youtu.be/IrXowM1RJ0U?si=BhE7ExEXMQ9pChby)
 
-### Key Features
+## Features
 
-- 👥 **Employee Directory** - Browse and search staff members
-- 🏢 **Department Management** - Organize by teams and divisions
-- 📊 **Employee Profiles** - Detailed personal and professional information
-- 🔍 **Advanced Search** - Filter by department, role, or status
-- 📝 **CRUD Operations** - Create, read, update, delete employees
-- 📱 **Responsive Design** - Mobile-optimized interface
-- 🔐 **Role-based Access** - Admin and HR permissions
-- 📈 **Reports** - Generate employee statistics and lists
+- Paginated employee list (15 rows per page)
+- Filters that combine: department, gender, minimum and maximum current salary, current or former employee
+- Employee record with current and past departments, titles and salaries
+- PDF export of the filtered list (up to 1,000 rows) with a pre-check endpoint, and CSV export
+- PDF export of a single employee
+- Lighthouse reports for desktop and mobile in [`docs/lighthouse`](https://github.com/dawidolko/Employees-List-Project-Laravel/tree/main/docs/lighthouse)
+- An accessibility panel on every page (text size, contrast, font, motion)
 
-## Technology Stack
+## Tech stack
 
-- **Laravel** - PHP framework
-- **MySQL** - Database management
-- **Blade** - Templating engine
-- **JavaScript** - Frontend interactivity
-- **CSS3** - Styling and layout
-- **Bootstrap** - UI components
-- **DataTables** - Advanced table features
+| Part | Technology |
+| --- | --- |
+| Backend | PHP ^8.2, Laravel ^12.0 (lockfile: 12.x), Blade views |
+| PDF | barryvdh/laravel-dompdf ^3.1 |
+| Other | laravel/sanctum ^4.0, laravel/tinker |
+| Asset build | Vite 5, laravel-vite-plugin |
+| Database | MySQL 8 with the Employees sample database |
+| Local stack | Docker Compose (app, MySQL 8.0, phpMyAdmin) |
 
-## Project Structure
+## Data
 
-```
-Employees-List-Project-Laravel/
-├── app/
-│   ├── Http/
-│   ├── Models/
-│   └── Services/
-├── resources/
-│   ├── views/
-│   ├── js/
-│   └── css/
-├── database/
-├── routes/
-└── README.md
-```
+The sample dataset is included in [`database/`](https://github.com/dawidolko/Employees-List-Project-Laravel/tree/main/database) (schema SQL, a loader script and the data dumps), so it does not have to be downloaded separately. The ERD is in [`docs/ERD.png`](https://github.com/dawidolko/Employees-List-Project-Laravel/blob/main/docs/ERD.png).
 
-## Quick Start
+## Pages
 
-```bash
-# Clone repository
-git clone https://github.com/dawidolko/Employees-List-Project-Laravel.git
+- [[Getting Started|Getting-Started]]
+- [[Architecture]]
+- [[Deployment]]
+- [[FAQ]]
+- [[Support]]
 
-# Navigate to project
-cd Employees-List-Project-Laravel
-
-# Install dependencies
-composer install
-
-# Copy environment file
-cp .env.example .env
-
-# Generate application key
-php artisan key:generate
-
-# Run migrations
-php artisan migrate
-
-# Seed database
-php artisan db:seed
-
-# Start development server
-php artisan serve
-```
-
-## Author
-
-**Dawid Olko**
-- GitHub: https://github.com/dawidolko
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
+License: MIT, see [LICENSE](https://github.com/dawidolko/Employees-List-Project-Laravel/blob/main/LICENSE).
