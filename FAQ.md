@@ -2,7 +2,7 @@
 
 ### Do I need to sign in?
 
-No. The README mentions registration and sign-in, but `routes/web.php` has no auth routes or middleware, and the register, login and logout methods in `AuthController` (and the matching routes in `routes/api.php`) are commented out. Every page is public. Sanctum is installed but not used.
+No. `routes/web.php` has no auth routes or middleware, and the register, login and logout methods in `AuthController` (and the matching routes in `routes/api.php`) are commented out. Every page is public. Sanctum is installed but not used.
 
 ### Why is the PDF export refused?
 
@@ -34,4 +34,4 @@ MySQL imports about 300,000 employees and 2.8 million salary rows on the first s
 
 ### Which Laravel version is it?
 
-`composer.json` requires `laravel/framework ^12.0` and the lockfile resolves to 12.x. The README badge says Laravel 11.
+`composer.json` requires `laravel/framework ^12.0` and the lockfile resolves to 12.x.
