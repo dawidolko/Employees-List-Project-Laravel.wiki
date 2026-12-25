@@ -46,6 +46,8 @@ erDiagram
     DEPARTMENTS ||--o{ DEPT_MANAGER : "managed by"
 ```
 
+![Entity relationship diagram of the six tables of the employees database](https://raw.githubusercontent.com/dawidolko/Employees-List-Project-Laravel/main/docs/ERD.png)
+
 ## Request flow
 
 ```mermaid

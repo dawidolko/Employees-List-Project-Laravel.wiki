@@ -1,5 +1,7 @@
 # Employee Directory
 
+![Employee Directory: a picture of the project above a band with its logo, its name and dawidolko.pl](https://raw.githubusercontent.com/wiki/dawidolko/Employees-List-Project-Laravel/images/banner.jpg)
+
 Employee Directory is a Laravel and Blade interface for the public [MySQL Employees Sample Database](https://github.com/datacharmer/test_db): six tables, about 300,000 employees and their salary, title and department history. It lists employees with pagination, filters the list by department, gender, salary range and current or former employment, and opens a single employee's record with titles, departments and salary history.
 
 PDF and CSV exports are built from the same filtered query as the list on screen.
@@ -15,6 +17,8 @@ PDF and CSV exports are built from the same filtered query as the list on screen
 - PDF export of a single employee
 - Lighthouse reports for desktop and mobile in [`docs/lighthouse`](https://github.com/dawidolko/Employees-List-Project-Laravel/tree/main/docs/lighthouse)
 - An accessibility panel on every page (text size, contrast, font, motion)
+
+![Employee directory with the filters, the export buttons and the paginated table](https://raw.githubusercontent.com/dawidolko/Employees-List-Project-Laravel/main/docs/img/GUI2.png)
 
 ## Tech stack
 
