@@ -47,14 +47,16 @@ php artisan serve          # http://127.0.0.1:8000
 
 `backend/start.sh` copies `.env.example` to `.env`, runs `composer install`, `composer require laravel/sanctum`, `composer require barryvdh/laravel-dompdf`, `php artisan key:generate`, `storage:link` and `php artisan serve`. `backend/start.bat` does the same on Windows but publishes the dompdf config instead of requiring it, and also runs `php artisan migrate`. Neither loads the dataset.
 
-## Frontend assets
+## Without MySQL
+
+A small set of 3000 made-up employees runs on SQLite. In `backend/.env` set `DB_CONNECTION=sqlite` and `DB_DATABASE` to the full path of an empty file, then:
 
 ```bash
-cd backend
-npm install
-npm run dev      # vite
-npm run build    # vite build
+php artisan migrate --seed
+php artisan serve
 ```
+
+The style sheet and the script are plain files, so there is no front-end build.
 
 ## Tests
 
@@ -63,4 +65,4 @@ cd backend
 php artisan test
 ```
 
-Only the default Laravel example tests are present.
+The tests cover the list, the filters, the page of a person, the exports and the rules of the demo.

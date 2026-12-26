@@ -6,11 +6,11 @@ No. `routes/web.php` has no auth routes or middleware, and the register, login a
 
 ### Why is the PDF export refused?
 
-The list PDF is limited to 1,000 rows. `/employees/export/pdf/check` returns HTTP 400 with a message when the current filters match more than that, and the export itself redirects back with an error. Narrow the filters, or use the CSV export, which has no such limit.
+The list PDF is limited to 1,000 rows. `/employees/export/pdf/check` returns HTTP 400 with a message when the current filters match more than that, and the export goes back to the list with its filters and says why. Narrow the filters, or use the CSV export, which has no such limit.
 
 ### PDF generation runs out of memory.
 
-The export methods raise `memory_limit` to 4096M with `ini_set`. If your PHP setup does not allow that, large PDFs can still fail.
+The export methods raise `memory_limit` to `EXPORT_PDF_MEMORY`, 4096M by default. If your PHP setup does not allow that, large PDFs can still fail.
 
 ### Where does the data come from, and do I need test_db?
 
@@ -18,11 +18,11 @@ The repository already contains the schema (`database/001-employees-complete.sql
 
 ### What does "current" mean for salary and department?
 
-The row whose `to_date` is `9999-01-01`. The "current" and "former" status filter checks `dept_emp` for such a row.
+The row whose `to_date` is `9999-01-01`. For people who have left, the filters use the last known department, position and pay.
 
-### Why does `php artisan migrate` not create the employee tables?
+### Does `php artisan migrate` create the employee tables?
 
-The Laravel migrations only create framework tables (users, password resets, sessions, cache, jobs, personal access tokens). The six employee tables come from the SQL in `database/`.
+Yes, when they are missing, so the application can run on SQLite with the made-up employees of the seeder. With the MySQL dataset the tables come from the SQL in `database/`.
 
 ### Which ports does Docker use?
 

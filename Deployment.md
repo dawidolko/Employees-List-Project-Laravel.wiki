@@ -1,6 +1,12 @@
 # Deployment
 
-There is no CI workflow or hosting config in the repository (`.github/` holds only issue templates and `FUNDING.yml`). The project runs locally; it is shown in a [video demo on YouTube](https://youtu.be/IrXowM1RJ0U?si=BhE7ExEXMQ9pChby).
+## The public demo
+
+[employees.dawidolko.pl](https://employees.dawidolko.pl) runs from the folder [`deploy/`](https://github.com/dawidolko/Employees-List-Project-Laravel/tree/main/deploy): one container of at most 160 MB with nginx, PHP-FPM and one SQLite file. The file is built from `EmployeesSeeder.php` at every start: 3000 made-up employees instead of the sample database. No page writes to it, so nothing has to be reset or backed up. `release.sh` builds a commit, starts it, checks two pages and goes back when they do not answer. The steps are in [`deploy/README.md`](https://github.com/dawidolko/Employees-List-Project-Laravel/blob/main/deploy/README.md).
+
+A PDF file holds up to 100 employees there and a visitor can make 10 exports a minute.
+
+There is no CI workflow in the repository.
 
 ## Local Docker stack
 
@@ -33,3 +39,5 @@ From [`backend/.env.example`](https://github.com/dawidolko/Employees-List-Projec
 | `MAIL_*` | Mail (unused by the app) |
 | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`, `AWS_BUCKET`, `AWS_USE_PATH_STYLE_ENDPOINT` | Optional S3 storage |
 | `VITE_APP_NAME` | App name exposed to Vite |
+| `EXPORT_PDF_ROWS`, `EXPORT_PDF_MEMORY`, `EXPORTS_PER_MINUTE` | Limits of the exports (1000, 4096M, 20) |
+| `DEMO_MODE`, `DEMO_INDEX` | The public demo |
